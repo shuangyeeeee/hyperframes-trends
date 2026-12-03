@@ -1,0 +1,42 @@
+{
+  "lastUpdated": "2026-12-03",
+  "sources": ["HyperFrames", "Instagram Reels", "TikTok"],
+  "presets": [
+    {
+      "id": "trend-ig-kinetic-pop",
+      "name": "IG Reels 强反差斜切花字",
+      "source": "Instagram Reels",
+      "hint": "粗描边白字 + 荧光绿高亮 + 左到右快切",
+      "surfaceMode": "none",
+      "textPrimary": "#FFFFFF",
+      "textSecondary": "#E2E8F0",
+      "accentPrimary": "#A3E635",
+      "bgHighlight": "#A3E635",
+      "textOnHighlight": "#090D16",
+      "strokeColor": "#090D16",
+      "strokeWidth": 5,
+      "shadowMode": "hard",
+      "sourceDir": "right-to-left",
+      "targetDir": "left-to-right",
+      "motionPreset": "pop"
+    },
+    {
+      "id": "trend-tiktok-editorial",
+      "name": "TikTok 高级感留白双排",
+      "source": "TikTok",
+      "hint": "极简暖白大字距 + 柔和投影 + 遮罩擦除",
+      "surfaceMode": "none",
+      "textPrimary": "#FAFAF9",
+      "textSecondary": "#D6D3D1",
+      "accentPrimary": "#F59E0B",
+      "bgHighlight": "#FAFAF9",
+      "textOnHighlight": "#1C1917",
+      "strokeColor": "#000000",
+      "strokeWidth": 0,
+      "shadowMode": "soft",
+      "sourceDir": "bottom-to-top",
+      "targetDir": "mask-wipe",
+      "motionPreset": "editorial"
+    }
+  ]
+}
