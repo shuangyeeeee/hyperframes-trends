@@ -1,0 +1,35 @@
+name: Weekly Update HyperFrames & Short-Video Trends
+
+on:
+  schedule:
+    # 每周一北京时间 / 马来西亚时间 09:00 (UTC 01:00) 自动运行
+    - cron: '0 1 * * 1'
+  workflow_dispatch: # 允许在 GitHub 网页里随时点按钮手动运行一次
+
+permissions:
+  contents: write
+
+jobs:
+  update-trends:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Fetch latest HyperFrames, Instagram Reels & TikTok design trends
+        env:
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+        run: node update-trends.mjs
+
+      - name: Commit and push updated trends.json
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add trends.json
+          git diff --staged --quiet || git commit -m "chore: auto-update HyperFrames/IG/TikTok trends ($(date +'%Y-%m-%d'))"
+          git push
